@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中小企業にNotionが必要な理由｜株式会社NOMORE</title>
+<meta name="description" content="ドキュメント・タスク・Wiki・AIをひとつに。中小企業の業務効率化を実現するNotion導入・伴走支援なら株式会社NOMORE。">
+<style>
+  :root{
+    --blue:#2563eb;
+    --blue-dark:#1e40af;
+    --ink:#1a1a2e;
+    --gray:#6b7280;
+    --line:#e5e7eb;
+    --bg:#ffffff;
+    --bg-soft:#f7f8fa;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;
+    color:var(--ink);line-height:1.8;background:var(--bg);-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .container{max-width:1080px;margin:0 auto;padding:0 24px}
+  .btn{
+    display:inline-block;background:var(--blue);color:#fff;font-weight:700;
+    padding:14px 32px;border-radius:999px;transition:.2s;font-size:15px;
+  }
+  .btn:hover{background:var(--blue-dark);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+  .btn-ghost:hover{background:var(--blue);color:#fff}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;font-size:20px;letter-spacing:.02em}
+  .logo span{color:var(--blue)}
+  .nav-cta{font-size:14px}
+
+  /* hero */
+  .hero{padding:96px 0 80px;background:linear-gradient(180deg,#eef3ff 0%,#ffffff 100%);text-align:center}
+  .badge{display:inline-block;background:#dbe6ff;color:var(--blue-dark);font-weight:700;font-size:13px;padding:6px 16px;border-radius:999px;margin-bottom:24px}
+  .hero h1{font-size:clamp(28px,5vw,48px);font-weight:800;line-height:1.4;letter-spacing:.01em}
+  .hero h1 em{color:var(--blue);font-style:normal}
+  .hero p{margin:24px auto 36px;max-width:640px;color:var(--gray);font-size:17px}
+  .hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+  /* section */
+  section{padding:80px 0}
+  .sec-head{text-align:center;margin-bottom:56px}
+  .sec-head .ja{font-size:clamp(24px,4vw,34px);font-weight:800}
+  .sec-head .en{display:block;color:var(--blue);font-weight:700;font-size:13px;letter-spacing:.15em;margin-bottom:12px}
+  .sec-head p{color:var(--gray);margin-top:16px}
+
+  /* problems */
+  .bg-soft{background:var(--bg-soft)}
+  .grid{display:grid;gap:24px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;transition:.2s}
+  .card:hover{box-shadow:0 12px 32px rgba(37,99,235,.10);transform:translateY(-4px)}
+  .card .ic{font-size:32px;margin-bottom:16px}
+  .card h3{font-size:18px;margin-bottom:10px}
+  .card p{color:var(--gray);font-size:15px}
+
+  /* merits numbered */
+  .merit{display:flex;gap:24px;align-items:flex-start;padding:28px 0;border-bottom:1px solid var(--line)}
+  .merit:last-child{border-bottom:none}
+  .merit .no{flex:none;width:48px;height:48px;border-radius:12px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+  .merit h3{font-size:19px;margin-bottom:6px}
+  .merit p{color:var(--gray);font-size:15px}
+
+  /* steps */
+  .steps{counter-reset:step;display:grid;gap:20px;grid-template-columns:repeat(4,1fr)}
+  .step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 20px;text-align:center;position:relative}
+  .step .num{width:40px;height:40px;border-radius:999px;background:#eef3ff;color:var(--blue);font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+  .step h4{font-size:16px;margin-bottom:8px}
+  .step p{font-size:13px;color:var(--gray)}
+
+  /* cta */
+  .cta{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-dark) 100%);color:#fff;text-align:center;border-radius:24px;padding:64px 24px;margin:0 24px}
+  .cta h2{font-size:clamp(24px,4vw,32px);font-weight:800;margin-bottom:16px}
+  .cta p{opacity:.92;margin-bottom:32px;font-size:16px}
+  .cta .btn{background:#fff;color:var(--blue)}
+  .cta .btn:hover{background:#eef3ff}
+  .cta-note{margin-top:20px;font-size:13px;opacity:.8}
+
+  /* footer */
+  footer{background:var(--ink);color:#cbd5e1;padding:48px 0;text-align:center;font-size:14px;margin-top:80px}
+  footer .logo{color:#fff;margin-bottom:12px}
+
+  @media(max-width:820px){
+    .grid-3,.grid-2{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    section{padding:56px 0}
+  }
+  @media(max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">NO<span>MORE</span></div>
+    <a href="#cta" class="btn btn-ghost nav-cta">無料セミナーに参加</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <span class="badge">累計130社以上が受講</span>
+    <h1>情報がバラバラな会社を、<br><em>ひとつのワークスペース</em>に。</h1>
+    <p>ドキュメント・タスク管理・Wiki・AIをまとめて一元化。<br>中小企業の「探す時間」をなくし、生産性を底上げするNotion導入・伴走支援。</p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn">無料セミナーを見る</a>
+      <a href="#merit" class="btn btn-ghost">Notionでできること</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="bg-soft">
+  <div class="container">
+    <div class="sec-head">
+      <span class="en">PROBLEM</span>
+      <div class="ja">こんな課題、ありませんか？</div>
+    </div>
+    <div class="grid grid-3">
+      <div class="card"><div class="ic">🔍</div><h3>情報が散らばっている</h3><p>Excel・チャット・紙・各種ツールに分散し、必要な情報を探すだけで時間が溶ける。</p></div>
+      <div class="card"><div class="ic">💸</div><h3>ツールが多すぎる</h3><p>用途ごとにツールを契約し、ライセンス費も管理コストも積み上がる一方。</p></div>
+      <div class="card"><div class="ic">🧠</div><h3>属人化が進む</h3><p>ノウハウが個人に溜まり、引き継ぎや共有ができず組織に残らない。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS NOTION -->
+<section>
+  <div class="container">
+    <div class="sec-head">
+      <span class="en">WHAT IS NOTION</span>
+      <div class="ja">Notionは「コネクテッドワークスペース」</div>
+      <p>ドキュメント・プロジェクト管理・Wiki・AIを、ひとつのソフトウェアに統合。<br>ノーコードで自社の業務に合わせて自由にカスタマイズできます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- MERIT -->
+<section id="merit" class="bg-soft">
+  <div class="container">
+    <div class="sec-head">
+      <span class="en">MERIT</span>
+      <div class="ja">Notion導入の4つのメリット</div>
+    </div>
+    <div class="merit"><div class="no">01</div><div><h3>オールインワンで一元化</h3><p>ドキュメント・タスク・Wiki・データベースを一箇所に集約。「探す時間」を削減し、情報をすぐ活用できます。</p></div></div>
+    <div class="merit"><div class="no">02</div><div><h3>ノーコードでカスタマイズ</h3><p>専門知識がなくても、自社の業務フローに合わせて画面や仕組みを自由に構築できます。</p></div></div>
+    <div class="merit"><div class="no">03</div><div><h3>コスト削減</h3><p>複数ツールをNotionに統合することで、ライセンス費と運用の手間をまとめて圧縮します。</p></div></div>
+    <div class="merit"><div class="no">04</div><div><h3>AIで生産性向上</h3><p>文章作成・要約・整理をAIがアシスト。日々の業務スピードと創造性を引き上げます。</p></div></div>
+  </div>
+</section>
+
+<!-- WHY SMB -->
+<section>
+  <div class="container">
+    <div class="sec-head">
+      <span class="en">WHY</span>
+      <div class="ja">なぜ今、中小企業にNotionなのか</div>
+      <p>人手が限られる中小企業こそ、情報の一元化とナレッジ共有が成果を左右します。<br>個人に依存しない「組織の仕組み」を、低コストで作れるのがNotionです。</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card"><div class="ic">📚</div><h3>ナレッジが残る</h3><p>属人化していた知識を全社に拡散し、組織の資産に変える。</p></div>
+      <div class="card"><div class="ic">⚡</div><h3>少人数でも回る</h3><p>業務を仕組み化し、限られた人数でも生産性を最大化。</p></div>
+      <div class="card"><div class="ic">🤝</div><h3>チーム力アップ</h3><p>情報共有が進み、部署を越えた協力が生まれる。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="bg-soft">
+  <div class="container">
+    <div class="sec-head">
+      <span class="en">STEPS</span>
+      <div class="ja">導入から定着までの流れ</div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h4>ヒアリング</h4><p>課題と業務フローを整理し、ゴールを設定。</p></div>
+      <div class="step"><div class="num">2</div><h4>設計・構築</h4><p>自社に最適なワークスペースを構築。</p></div>
+      <div class="step"><div class="num">3</div><h4>導入研修</h4><p>使い方をレクチャーし、現場に浸透。</p></div>
+      <div class="step"><div class="num">4</div><h4>伴走支援</h4><p>運用しながら継続的に改善・定着。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta">
+    <h2>まずは無料セミナーから</h2>
+    <p>累計130社以上が受講。初心者から上級者まで、レベルに合わせて学べます。</p>
+    <a href="#" class="btn">無料セミナーに申し込む</a>
+    <div class="cta-note">※ 申込リンクは公開時に最新のものへ差し替えてください。</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="logo">NO<span style="color:#60a5fa">MORE</span></div>
+    <p>Notion導入・構築・伴走支援｜株式会社NOMORE</p>
+    <p style="margin-top:8px;opacity:.6">&copy; 2026 NOMORE Inc.</p>
+  </div>
+</footer>
+
+</body>
+</html>
